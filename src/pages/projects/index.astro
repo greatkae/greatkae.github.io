@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/entries';
+const projects = await getProjects();
+---
+<Base title="Projects" description="Data science work and other things I've built.">
+  <div class="wrap">
+    <header class="page-head rise">
+      <h1>Projects</h1>
+      <p>Here's my data science work and the other things I've built. Open any project to see how I made it.</p>
+    </header>
+    <ul class="grid">{projects.map((p) => <li><ProjectCard project={p} /></li>)}</ul>
+    {projects.length === 0 && <p class="empty">My first project write-up is on its way.</p>}
+  </div>
+</Base>
+<style>
+  .empty { color: var(--muted); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: 1.25rem; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

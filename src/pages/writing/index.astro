@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import PoemList from '../../components/PoemList.astro';
+import PoemGoal from '../../components/PoemGoal.astro';
+import { getWriting, getPoems } from '../../lib/entries';
+import { site } from '../../data/site';
+const [essays, poems] = await Promise.all([getWriting(), getPoems()]);
+const recentPoems = poems.slice(0, 6);
+---
+<Base title="Writing" description="My essays and poems.">
+  <div class="wrap">
+    <header class="page-head rise">
+      <h1>Unnamed, untold.</h1>
+      <p>Here you'll find my essays and poems: things I've been thinking about and haven't said out loud yet.{site.links.substack && <> You can also read them on <a class="u-link" href={site.links.substack}>Substack</a>.</>}</p>
+      <div class="tabs" role="tablist" aria-label="Show">
+        <button type="button" role="tab" data-show="all" aria-selected="true">All</button>
+        <button type="button" role="tab" data-show="essays" aria-selected="false">Essays <span class="n">{essays.length}</span></button>
+        <button type="button" role="tab" data-show="poems" aria-selected="false">Poems <span class="n">{poems.length}</span></button>
+        <span class="pill" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section id="essays" data-section="essays" class="panel">
+      <div class="section-head"><h2>Essays</h2></div>
+      <PostList posts={essays} />
+    </section>
+
+    <section id="poems" data-section="poems" class="panel">
+      <div class="section-head">
+        <h2>Poems</h2>
+        {poems.length > recentPoems.length && <a href="/writing/poems/">All {poems.length} poems <span class="arrow">→</span></a>}
+      </div>
+      <PoemGoal poems={poems} />
+      {recentPoems.length > 0 ? <PoemList poems={recentPoems} /> : <p class="empty">My first poem lands on January 1. Come back then.</p>}
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Tabs: All / Essays / Poems. The sliding pill follows the selected tab.
+  const tabs = document.querySelector<HTMLElement>('.tabs');
+  const pill = tabs?.querySelector<HTMLElement>('.pill');
+  const panels = document.querySelectorAll<HTMLElement>('.panel');
+
+  function show(which: string, animate = true) {
+    if (!tabs || !pill) return;
+    const btn = tabs.querySelector<HTMLButtonElement>(`[data-show="${which}"]`) ?? tabs.querySelector<HTMLButtonElement>('[data-show="all"]')!;
+    tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    pill.style.transition = animate ? '' : 'none';
+    pill.style.width = `${btn.offsetWidth}px`;
+    pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+    const sel = btn.dataset.show;
+    panels.forEach((p) => {
+      const visible = sel === 'all' || p.dataset.section === sel;
+      p.hidden = !visible;
+      if (visible && animate) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+    });
+    history.replaceState(null, '', sel === 'all' ? location.pathname : `#${sel}`);
+  }
+
+  tabs?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b) show(b.dataset.show!);
+  });
+  show(location.hash.slice(1) || 'all', false);
+  addEventListener('resize', () => show(tabs?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.dataset.show ?? 'all', false));
+</script>
+
+<style>
+  .tabs { position: relative; display: inline-flex; gap: 0.25rem; margin-top: 1.5rem; padding: 0.3rem; border-radius: 999px; background: var(--card); border: 1px solid var(--rule); }
+  .tabs button {
+    position: relative; z-index: 1; display: inline-flex; gap: 0.5rem; align-items: center;
+    font: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer;
+    padding: 0.45rem 1rem; border: 0; border-radius: 999px; background: none; color: var(--ink-2);
+    transition: color .25s;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected='true'] { color: var(--paper); }
+  .tabs button[aria-selected='true'] .n { background: color-mix(in srgb, var(--paper) 25%, transparent); color: var(--paper); }
+  /* the dark pill slides under whichever tab is selected */
+  .pill { position: absolute; z-index: 0; top: 0.3rem; bottom: 0.3rem; left: 0; border-radius: 999px; background: var(--ink); transition: transform .45s var(--spring), width .45s var(--spring); }
+  .panel.enter { animation: fadeUp .45s var(--ease) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .n { font-size: 0.78rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .panel .section-head { margin-top: 0; }
+  .panel + .panel { margin-top: 4rem; }
+  section { scroll-margin-top: 6rem; }
+  .empty { color: var(--muted); }
+</style>

@@ -1,0 +1,21 @@
+---
+import { longDate } from '../lib/entries';
+interface Props { kind: string; date: Date; title: string; subtitle?: string; draft?: boolean; back: { href: string; label: string }; }
+const { kind, date, title, subtitle, draft, back } = Astro.props;
+---
+<header class="entry-head rise">
+  <a href={back.href} class="back"><span class="arrow-back">←</span> {back.label}</a>
+  <p class="kicker">{kind}<span class="dot">•</span><time datetime={date.toISOString()}>{longDate(date)}</time>{draft && <span class="chip draft" style="margin-left:.6rem">Draft, not published</span>}</p>
+  <h1>{title}</h1>
+  {subtitle && <p class="subtitle">{subtitle}</p>}
+</header>
+<style>
+  .entry-head { padding: 3rem 0 2.25rem; margin-bottom: 2.75rem; border-bottom: 1px solid var(--rule); max-width: 46rem; }
+  .back { display: inline-flex; gap: 0.4rem; font-size: 0.92rem; font-weight: 500; color: var(--muted); margin-bottom: 2rem; transition: color .2s; }
+  .back:hover { color: var(--accent); }
+  .arrow-back { display: inline-block; transition: transform .35s var(--spring); }
+  .back:hover .arrow-back { transform: translateX(-4px); }
+  .kicker { margin: 0 0 0.9rem; }
+  h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); }
+  .subtitle { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--ink-2); margin: 0.9rem 0 0; }
+</style>

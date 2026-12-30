@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EntryHead from '../../components/EntryHead.astro';
+import { getWriting } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const posts = await getWriting();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.subtitle}>
+  <article class="wrap">
+    <EntryHead kind="Essay" date={post.data.date} title={post.data.title} subtitle={post.data.subtitle} draft={post.data.draft} back={{ href: '/writing/', label: 'All writing' }} />
+    <div class="prose rise rise-2"><Content /></div>
+    {post.data.substack && <p class="elsewhere">Also on <a class="u-link" href={post.data.substack}>Substack</a></p>}
+  </article>
+</Base>
+<style>.elsewhere { margin-top: 3rem; color: var(--muted); }</style>

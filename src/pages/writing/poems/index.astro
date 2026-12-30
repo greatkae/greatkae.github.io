@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PoemList from '../../../components/PoemList.astro';
+import PoemGoal from '../../../components/PoemGoal.astro';
+import { getPoems } from '../../../lib/entries';
+const poems = await getPoems();
+// group by month: "January 2027"
+const groups = new Map<string, typeof poems>();
+for (const p of poems) {
+  const key = p.data.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  groups.set(key, [...(groups.get(key) ?? []), p]);
+}
+---
+<Base title="Poems" description="My poems, one a day.">
+  <div class="wrap">
+    <header class="page-head rise">
+      <a href="/writing/" class="back u-link">← Unnamed, untold.</a>
+      <h1>Poems</h1>
+      <p>I'm writing one a day, as often as I can manage. Thanks for reading along.</p>
+    </header>
+    <PoemGoal poems={poems} />
+    {[...groups].map(([month, list]) => (
+      <section>
+        <h2 class="month">{month} <span>{list.length}</span></h2>
+        <PoemList poems={list} />
+      </section>
+    ))}
+    {poems.length === 0 && <p class="empty">My first poem lands on January 1. Come back then.</p>}
+  </div>
+</Base>
+<style>
+  .back { display: inline-block; font-size: 0.92rem; font-weight: 500; color: var(--muted); margin-bottom: 1.25rem; }
+  .month { font-size: 1.35rem; margin: 3rem 0 1rem; display: flex; gap: 0.6rem; align-items: baseline; }
+  .month span { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>

@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { getPoems, longDate, poemTitle } from '../../../lib/entries';
+
+export async function getStaticPaths() {
+  const poems = await getPoems(); // newest first
+  return poems.map((poem, i) => ({
+    params: { id: poem.id },
+    props: { poem, newer: poems[i - 1], older: poems[i + 1] },
+  }));
+}
+const { poem, newer, older } = Astro.props;
+const { Content } = await render(poem);
+const title = poemTitle(poem.data);
+---
+<Base title={title}>
+  <article class="wrap poem-page">
+    <a href="/writing/poems/" class="back"><span class="arrow-back">←</span> All poems</a>
+    <header class="rise">
+      <h1>{title}</h1>
+      <p class="date">{longDate(poem.data.date)}{poem.data.draft && <span class="chip draft">Draft, not published</span>}</p>
+    </header>
+    <div class="poem rise rise-2"><Content /></div>
+
+    <nav class="pager" aria-label="More poems">
+      {older ? <a href={`/writing/poems/${older.id}/`} class="pg prev"><span class="dir">← Previous</span><span class="pt">{poemTitle(older.data)}</span></a> : <span></span>}
+      {newer ? <a href={`/writing/poems/${newer.id}/`} class="pg next"><span class="dir">Next →</span><span class="pt">{poemTitle(newer.data)}</span></a> : <span></span>}
+    </nav>
+  </article>
+</Base>
+<style>
+  .poem-page { max-width: 40rem; }
+  .back { display: inline-flex; gap: 0.4rem; margin-top: 3rem; font-size: 0.92rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+  .back:hover { color: var(--accent); }
+  .arrow-back { display: inline-block; transition: transform .35s var(--spring); }
+  .back:hover .arrow-back { transform: translateX(-4px); }
+  header { margin: 2.5rem 0 2.5rem; }
+  h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); font-style: italic; }
+  .date { color: var(--muted); margin: 0.6rem 0 0; display: flex; gap: 0.6rem; align-items: center; }
+
+  /* poems keep every line break exactly as written */
+  .poem { font-family: var(--serif); font-size: 1.3rem; line-height: 1.75; }
+  .poem :global(p) { margin: 0 0 1.6em; white-space: pre-line; }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  .pg {
+    display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.15rem; border-radius: 14px;
+    border: 1px solid var(--rule); transition: transform .4s var(--spring), border-color .2s, background-color .2s;
+  }
+  .pg:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .prev:hover { transform: translateX(-4px); }
+  .next { text-align: right; }
+  .next:hover { transform: translateX(4px); }
+  .dir { font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+  .pt { font-family: var(--serif); font-size: 1.1rem; }
+</style>

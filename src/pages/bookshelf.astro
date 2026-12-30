@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import { nowReading } from '../data/site';
+import { getReviews } from '../lib/entries';
+const recs = (await getReviews()).filter((r) => r.data.recommend);
+---
+<Base title="Bookshelf" description="What I'm reading now, and what I'd recommend to you.">
+  <div class="wrap">
+    <header class="page-head rise">
+      <h1>Bookshelf</h1>
+      <p>What I'm reading right now, and the things I'd put in your hands.</p>
+    </header>
+
+    <h2 class="sub">What I'm reading now</h2>
+    <ul class="reading">
+      {nowReading.map((b, i) => (
+        <li class="book" style={`--p:${b.progress}%; --i:${i}`}>
+          <div class="row">
+            <span class="t">{b.title}</span>
+            <span class="pct">{b.progress}%</span>
+          </div>
+          <span class="c">{b.creator}</span>
+          <span class="track" role="progressbar" aria-valuenow={b.progress} aria-valuemin="0" aria-valuemax="100" aria-label={`${b.title} progress`}><span class="fill"></span></span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="sub">What I'd recommend to you</h2>
+    {recs.length > 0 ? (
+      <ul class="grid">{recs.map((r) => <li><ReviewCard review={r} /></li>)}</ul>
+    ) : (
+      <p class="empty">My recommendations are on their way.</p>
+    )}
+  </div>
+</Base>
+<style>
+  .sub { font-size: 1.5rem; margin: 0 0 1.25rem; }
+  .sub:not(:first-of-type) { margin-top: 4rem; }
+  .reading { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+  .book {
+    padding: 1.15rem 1.25rem; border-radius: 14px; background: var(--card); border: 1px solid var(--rule);
+    transition: transform .45s var(--spring), border-color .25s, box-shadow .3s;
+  }
+  .book:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .t { font-family: var(--serif); font-size: 1.35rem; }
+  .pct { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .c { display: block; color: var(--muted); font-size: 0.92rem; margin: 0.1rem 0 0.9rem; }
+  .track { display: block; height: 6px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+  .fill { display: block; height: 100%; width: var(--p); border-radius: inherit; background: var(--accent); position: relative; overflow: hidden; }
+  /* a light sheen runs across the bar on hover */
+  .fill::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, #ffffff88, transparent);
+  }
+  .book:hover .fill::after { transform: translateX(100%); transition: transform .8s var(--ease); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fill { animation: grow 1.1s var(--ease) both; animation-delay: calc(.2s + var(--i) * .12s); }
+    @keyframes grow { from { width: 0; } }
+  }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
+  .empty { color: var(--muted); }
+  .empty code { font-size: 0.9em; background: var(--card); border: 1px solid var(--rule); padding: 0.1em 0.4em; border-radius: 4px; }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { poemGoal } from '../data/site';
+interface Props { poems: CollectionEntry<'poems'>[]; }
+const { poems } = Astro.props;
+const done = poems.filter((p) => !p.data.draft && p.data.date.getUTCFullYear() === poemGoal.year).length;
+const pct = Math.min(100, (done / poemGoal.target) * 100);
+---
+{poemGoal.year && (
+  <div class="goal" style={`--p:${pct}%`}>
+    <div class="row">
+      <span class="label">My goal: a poem a day in {poemGoal.year}</span>
+      <span class="count"><strong>{done}</strong> / {poemGoal.target}</span>
+    </div>
+    <span class="track" role="progressbar" aria-valuenow={done} aria-valuemin="0" aria-valuemax={poemGoal.target}><span class="fill"></span></span>
+  </div>
+)}
+<style>
+  .goal { margin: 0 0 1.5rem; padding: 1rem 1.2rem; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.65rem; }
+  .label { font-weight: 600; font-size: 0.92rem; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count strong { color: var(--accent); font-size: 1.15rem; }
+  .track { display: block; height: 6px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+  .fill { display: block; height: 100%; width: var(--p); min-width: 6px; border-radius: inherit; background: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fill { animation: grow 1.2s var(--ease) .2s both; }
+    @keyframes grow { from { width: 0; } }
+  }
+</style>

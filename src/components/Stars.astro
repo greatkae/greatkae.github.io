@@ -1,0 +1,11 @@
+---
+interface Props { rating?: number; }
+const { rating } = Astro.props;
+const cells = rating === undefined ? [] : Array.from({ length: 5 }, (_, i) =>
+  rating >= i + 1 ? 'on' : rating >= i + 0.5 ? 'half' : '');
+---
+{rating !== undefined && (
+  <span class="stars" aria-label={`${rating} out of 5`}>
+    {cells.map((c, i) => <span class={`s ${c}`} style={`--i:${i}`} aria-hidden="true">★</span>)}
+  </span>
+)}

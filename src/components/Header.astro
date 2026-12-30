@@ -1,0 +1,91 @@
+---
+import { site } from '../data/site';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/bookshelf/', label: 'Bookshelf' },
+  { href: '/reviews/', label: 'Reviews' },
+];
+const letters = [...site.name];
+---
+<header class="site-header">
+  <div class="wrap inner">
+    <a href="/" class="wordmark" aria-label={`${site.name}, home`}>
+      <span aria-hidden="true">
+        {letters.map((ch, i) => <span class="ch" style={`--i:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>)}
+      </span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} class="nav-link" aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <button class="theme" type="button" aria-label="Switch light and dark mode">
+      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  document.querySelector('.theme')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .inner { display: flex; align-items: center; gap: 2rem; height: 4.25rem; }
+
+  /* name: each letter hops up in a wave on hover */
+  .wordmark { font-family: var(--serif); font-style: italic; font-size: 1.3rem; white-space: nowrap; }
+  .ch { display: inline-block; transition: transform .45s var(--spring), color .3s; transition-delay: calc(var(--i) * 14ms); }
+  .wordmark:hover .ch { transform: translateY(-3px); color: var(--accent); }
+
+  nav { margin-left: auto; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.35rem; }
+  .nav-link {
+    position: relative; display: block; padding: 0.45rem 0.8rem; border-radius: 999px;
+    font-size: 0.95rem; font-weight: 500; color: var(--ink-2);
+    transition: color .2s, background-color .25s;
+  }
+  .nav-link:hover { color: var(--ink); background: var(--accent-soft); }
+  .nav-link::after {
+    content: ''; position: absolute; left: 50%; bottom: 0.15rem; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent); transform: translateX(-50%) scale(0); transition: transform .35s var(--spring);
+  }
+  .nav-link[aria-current='page'] { color: var(--ink); }
+  .nav-link[aria-current='page']::after { transform: translateX(-50%) scale(1); }
+
+  .theme {
+    position: relative; width: 2.4rem; height: 2.4rem; flex: none;
+    border-radius: 50%; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+    cursor: pointer; display: grid; place-items: center; overflow: hidden;
+    transition: transform .35s var(--spring), border-color .2s;
+  }
+  .theme:hover { transform: rotate(-12deg) scale(1.06); border-color: var(--ink-2); }
+  .theme svg { position: absolute; transition: transform .5s var(--spring), opacity .3s; }
+  .moon { transform: translateY(120%) rotate(-60deg); opacity: 0; }
+  :global(:root[data-theme='dark']) .sun { transform: translateY(-120%) rotate(60deg); opacity: 0; }
+  :global(:root[data-theme='dark']) .moon { transform: none; opacity: 1; }
+
+  @media (max-width: 720px) {
+    .inner { height: auto; flex-wrap: wrap; gap: 0.5rem 1rem; padding-top: 0.8rem; padding-bottom: 0.6rem; }
+    .theme { margin-left: auto; }
+    nav { order: 3; width: 100%; margin: 0 -0.8rem; overflow-x: auto; }
+    .nav-link { font-size: 0.92rem; }
+  }
+</style>

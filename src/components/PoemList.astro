@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { shortDate, poemTitle } from '../lib/entries';
+interface Props { poems: CollectionEntry<'poems'>[]; }
+const { poems } = Astro.props;
+// first line of each poem, as a preview
+const firstLine = (p: CollectionEntry<'poems'>) =>
+  (p.body ?? '').split('\n').map((l) => l.trim()).find((l) => l && !l.startsWith('#')) ?? '';
+---
+<ul class="poems">
+  {poems.map((p) => (
+    <li>
+      <a href={`/writing/poems/${p.id}/`} class="poem">
+        <span class="t">{poemTitle(p.data)}{p.data.draft && <span class="chip draft">Draft</span>}</span>
+        <span class="line">{firstLine(p)}</span>
+        <time datetime={p.data.date.toISOString()}>{shortDate(p.data.date)}</time>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .poems { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+  .poem {
+    position: relative; display: flex; flex-direction: column; gap: 0.45rem; height: 100%;
+    padding: 1.15rem 1.25rem; border-radius: 14px; background: var(--card); border: 1px solid var(--rule);
+    transition: transform .45s var(--spring), border-color .25s, box-shadow .3s;
+  }
+  .poem:hover { transform: translateY(-4px) rotate(0.5deg); border-color: var(--accent); box-shadow: var(--shadow); }
+  .t { font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; display: flex; gap: 0.5rem; align-items: center; transition: color .2s; }
+  .poem:hover .t { color: var(--accent); }
+  /* the first line slides in a touch on hover, like a breath */
+  .line { font-family: var(--serif); font-style: italic; color: var(--ink-2); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform .5s var(--spring); }
+  .poem:hover .line { transform: translateX(4px); }
+  time { margin-top: auto; padding-top: 0.4rem; font-size: 0.82rem; color: var(--muted); }
+</style>

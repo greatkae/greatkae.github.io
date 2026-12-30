@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import { getReviews, mediumLabel } from '../../lib/entries';
+const reviews = await getReviews();
+const media = [...new Set(reviews.map((r) => r.data.medium))];
+---
+<Base title="Reviews" description="My honest reviews of books, games, films and shows.">
+  <div class="wrap">
+    <header class="page-head rise">
+      <h1>Reviews</h1>
+      <p>The books, games, films and shows I've spent time with, and what I honestly thought of them, rated out of five.</p>
+    </header>
+
+    {media.length > 1 && (
+      <div class="filters" role="group" aria-label="Filter by type">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {media.map((m) => <button type="button" data-filter={m} aria-pressed="false">{mediumLabel[m]}s</button>)}
+      </div>
+    )}
+
+    <ul class="grid">{reviews.map((r) => <li data-medium={r.data.medium}><ReviewCard review={r} /></li>)}</ul>
+    {reviews.length === 0 && <p class="empty">My first reviews are on their way.</p>}
+  </div>
+</Base>
+
+<script>
+  const group = document.querySelector<HTMLElement>('.filters');
+  const items = document.querySelectorAll<HTMLElement>('.grid > li');
+  group?.addEventListener('click', (ev) => {
+    const btn = (ev.target as HTMLElement).closest('button');
+    if (!btn) return;
+    group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const f = btn.dataset.filter;
+    items.forEach((li) => { li.hidden = f !== 'all' && li.dataset.medium !== f; });
+  });
+</script>
+
+<style>
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
+  .empty { color: var(--muted); }
+</style>
