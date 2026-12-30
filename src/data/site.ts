@@ -16,7 +16,7 @@ export const site = {
 
 // The "what I'm up to" tiles on the home page. Empty values are hidden.
 export const status = {
-  reading: 'Golden Son, Pierce Brown',
+  reading: 'Morning Star, Bleak House & The Unbearable Lightness of Being',
   writing: 'Essays',
   playing: '', // leave empty to hide
   watching: '',
@@ -24,8 +24,10 @@ export const status = {
 
 // The Bookshelf page: what you're reading right now. progress is 0–100.
 export const nowReading = [
-  { title: 'Golden Son', creator: 'Pierce Brown', progress: 50 },
   { title: 'We Learn Nothing', creator: 'Tim Kreider', progress: 90 },
+  { title: 'The Unbearable Lightness of Being', creator: 'Milan Kundera', progress: 20 },
+  { title: 'Bleak House', creator: 'Charles Dickens', progress: 3 },
+  { title: 'Morning Star', creator: 'Pierce Brown', progress: 0 },
 ];
 
 // Poem-a-day goal shown on the Writing page. Set year to 0 to hide it.
