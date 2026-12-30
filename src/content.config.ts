@@ -32,7 +32,6 @@ const reviews = defineCollection({
     medium: z.enum(['book', 'game', 'movie', 'show', 'album', 'other']),
     creator: z.string().optional(), // author, studio, director...
     year: z.number().optional(),
-    rating: z.number().min(0).max(5).optional(), // out of 5, halves allowed
     recommend: z.boolean().default(false), // shows up on the Bookshelf
     date: z.coerce.date(),
     draft: z.boolean().default(false),

@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import EntryHead from '../../components/EntryHead.astro';
-import Stars from '../../components/Stars.astro';
 import { getReviews, mediumLabel } from '../../lib/entries';
 
 export async function getStaticPaths() {
@@ -19,8 +18,7 @@ const d = review.data;
     <dl class="facts rise rise-2">
       {d.creator && <div><dt>By</dt><dd>{d.creator}</dd></div>}
       {d.year && <div><dt>Year</dt><dd>{d.year}</dd></div>}
-      <div><dt>Rating</dt><dd>{d.rating !== undefined ? <><Stars rating={d.rating} /> <span class="num">{d.rating}/5</span></> : 'Not rated yet'}</dd></div>
-      {d.recommend && <div><dt>Verdict</dt><dd class="rec">♥ Recommended</dd></div>}
+      <div><dt>Verdict</dt><dd class={d.recommend ? 'rec' : 'norec'}>{d.recommend ? '♥ Recommended' : 'Not recommended'}</dd></div>
     </dl>
     <div class="prose rise rise-3"><Content /></div>
   </article>
@@ -30,6 +28,6 @@ const d = review.data;
   .facts div { padding: 0.7rem 1rem; border-radius: 12px; background: var(--card); border: 1px solid var(--rule); }
   dt { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   dd { margin: 0.15rem 0 0; display: flex; align-items: center; gap: 0.5rem; }
-  .num { color: var(--muted); font-size: 0.9rem; }
+  .norec { color: var(--muted); }
   .rec { color: var(--accent); font-weight: 600; }
 </style>
