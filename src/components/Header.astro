@@ -7,14 +7,15 @@ const nav = [
   { href: '/bookshelf/', label: 'Bookshelf' },
   { href: '/reviews/', label: 'Reviews' },
 ];
-const letters = [...site.name];
 ---
 <header class="site-header">
   <div class="wrap inner">
-    <a href="/" class="wordmark" aria-label={`${site.name}, home`}>
-      <span aria-hidden="true">
-        {letters.map((ch, i) => <span class="ch" style={`--i:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>)}
-      </span>
+    <a href="/" class="logo" aria-label={`${site.name}, home`} title={site.name}>
+      <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+        <rect class="tile" width="64" height="64" rx="14" />
+        <text class="k" x="45%" y="56%" text-anchor="middle" dominant-baseline="middle">K</text>
+        <circle class="dot" cx="50" cy="14" r="4.5" />
+      </svg>
     </a>
 
     <nav aria-label="Main">
@@ -50,10 +51,14 @@ const letters = [...site.name];
   }
   .inner { display: flex; align-items: center; gap: 2rem; height: 4.25rem; }
 
-  /* name: each letter hops up in a wave on hover */
-  .wordmark { font-family: var(--serif); font-style: italic; font-size: 1.3rem; white-space: nowrap; }
-  .ch { display: inline-block; transition: transform .45s var(--spring), color .3s; transition-delay: calc(var(--i) * 14ms); }
-  .wordmark:hover .ch { transform: translateY(-3px); color: var(--accent); }
+  /* logo: tilts and the dot pops on hover; colors follow light/dark mode */
+  .logo { display: block; flex: none; line-height: 0; }
+  .logo svg { display: block; transition: transform .5s var(--spring); }
+  .logo .tile { fill: var(--ink); transition: fill .4s ease; }
+  .logo .k { fill: var(--paper); font-family: var(--serif); font-style: italic; font-size: 36px; transition: fill .4s ease; }
+  .logo .dot { fill: var(--accent); transform-origin: 50px 14px; transition: transform .45s var(--spring); }
+  .logo:hover svg { transform: rotate(-8deg) scale(1.06); }
+  .logo:hover .dot { transform: scale(1.6); }
 
   nav { margin-left: auto; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.35rem; }

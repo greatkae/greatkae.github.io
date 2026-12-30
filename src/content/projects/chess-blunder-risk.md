@@ -10,5 +10,24 @@ links:
   - label: "Code"
     url: "https://github.com/greatkae/chess_blunder_risk"
 ---
+<!-- Delete the draft: true line above when this write-up is ready to go live. -->
 
-[Write-up goes here: the question, the data, how the model works, and what you learned. Screenshots go in `public/images/` and are referenced as `/images/name.png`.]
+## The problem
+
+[What question were you trying to answer, and who needed the answer?]
+
+## The data
+
+[Where the data came from, how big it was, and what you had to clean or fix.]
+
+## What I did
+
+[Your approach, step by step. Explain the method so someone outside data science could follow it.]
+
+## What I found
+
+[The results, and what they mean.]
+
+## What I learned
+
+[What you'd do differently, and what this project taught you.]
