@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import ReviewCard from '../components/ReviewCard.astro';
-import { nowReading } from '../data/site';
+import { nowReading, finishedBooks } from '../data/site';
 import { getReviews } from '../lib/entries';
-const recs = (await getReviews()).filter((r) => r.data.recommend);
+const reviews = await getReviews();
+const recs = reviews.filter((r) => r.data.recommend);
+// link a finished book to its review when the titles match
+const reviewFor = (title: string) => reviews.find((r) => r.data.title.toLowerCase() === title.toLowerCase());
 ---
 <Base title="Bookshelf" description="What I'm reading now, and what I'd recommend to you.">
   <div class="wrap">
     <header class="page-head rise">
       <h1>Bookshelf</h1>
-      <p>What I'm reading right now, and the things I'd put in your hands.</p>
+      <p>What I'm reading right now, what I've finished, and the things I'd put in your hands.</p>
     </header>
 
     <h2 class="sub">What I'm reading now</h2>
@@ -26,6 +29,22 @@ const recs = (await getReviews()).filter((r) => r.data.recommend);
       ))}
     </ul>
 
+    <h2 class="sub">Books I've finished <span class="count">{finishedBooks.length}</span></h2>
+    <ul class="done">
+      {finishedBooks.map((b) => {
+        const r = reviewFor(b.title);
+        const inner = (
+          <>
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="info"><span class="t">{b.title}</span><span class="c">{b.creator}</span></span>
+            <span class="when">{b.finished}</span>
+            {r && <span class="rev">Read my review →</span>}
+          </>
+        );
+        return <li>{r ? <a href={`/reviews/${r.id}/`} class="item linked">{inner}</a> : <div class="item">{inner}</div>}</li>;
+      })}
+    </ul>
+
     <h2 class="sub">What I'd recommend to you</h2>
     {recs.length > 0 ? (
       <ul class="grid">{recs.map((r) => <li><ReviewCard review={r} /></li>)}</ul>
@@ -35,6 +54,19 @@ const recs = (await getReviews()).filter((r) => r.data.recommend);
   </div>
 </Base>
 <style>
+  .count { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 0.1rem 0.55rem; border-radius: 999px; vertical-align: middle; margin-left: 0.4rem; }
+  .done { list-style: none; margin: 0; padding: 0; }
+  .done li + li { border-top: 1px solid var(--rule); }
+  .item { display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; gap: 0.25rem 1rem; padding: 0.95rem 0.75rem; margin: 0 -0.75rem; border-radius: 10px; }
+  .item .t { font-size: 1.25rem; }
+  .info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; }
+  .info .c { margin: 0; }
+  .check { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; font-weight: 700; transition: transform .45s var(--spring), background-color .25s, color .25s; }
+  .when { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .rev { grid-column: 2 / -1; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+  .linked { transition: background-color .25s; }
+  .linked:hover { background: var(--accent-soft); }
+  .item:hover .check { transform: scale(1.15) rotate(-10deg); background: var(--accent); color: var(--paper); }
   .sub { font-size: 1.5rem; margin: 0 0 1.25rem; }
   .sub:not(:first-of-type) { margin-top: 4rem; }
   .reading { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }

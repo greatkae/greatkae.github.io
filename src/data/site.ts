@@ -30,5 +30,12 @@ export const nowReading = [
   { title: 'Morning Star', creator: 'Pierce Brown', progress: 0 },
 ];
 
+// Books you've finished. Newest at the top. "finished" is just text, e.g. 'Dec 2026'.
+// If you've written a review of a book with the same title, it links to it automatically.
+export const finishedBooks = [
+  { title: 'Golden Son', creator: 'Pierce Brown', finished: 'Dec 2026' },
+  { title: 'Red Rising', creator: 'Pierce Brown', finished: '2026' },
+];
+
 // Poem-a-day goal shown on the Writing page. Set year to 0 to hide it.
 export const poemGoal = { year: 2027, target: 365 };
