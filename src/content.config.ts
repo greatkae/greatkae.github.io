@@ -33,6 +33,9 @@ const reviews = defineCollection({
     creator: z.string().optional(), // author, studio, director...
     year: z.number().optional(),
     recommend: z.boolean().default(false), // shows up on the Bookshelf
+    quote: z.string().optional(),   // a short line from the work, shown at the top
+    quoteBy: z.string().optional(), // who said it, e.g. "Darrow, Red Rising"
+    cover: z.string().optional(),   // image in public/images/reviews/, e.g. "/images/reviews/red-rising.jpg"
     date: z.coerce.date(),
     draft: z.boolean().default(false),
   }),

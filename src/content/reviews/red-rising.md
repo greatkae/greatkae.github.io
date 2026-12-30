@@ -4,7 +4,11 @@ medium: book
 creator: "Pierce Brown"
 year: 2014
 recommend: true
+quote: "I would have lived in peace. But my enemies brought me war."
+quoteBy: "Darrow"
+cover: "/images/reviews/red-rising.jpg"
 date: 2026-12-29
+
 ---
 
 This is the book that got me back into reading. Pierce Brown takes you on a majestic and heartfelt first-person journey through the eyes of Darrow, a young boy from the mines of Lykos. I won't say more about the story; you'll have to pick the book up and experience it for yourself. 
