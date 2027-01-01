@@ -10,10 +10,10 @@ facts:
     value: Data Science at BYU–Idaho, minor in Business Analytics
   - label: Graduating
     value: April 2027
-  - label: Working
-    value: Business Development & Data Analysis Intern, WATTS Water Technologies
-  - label: Also
-    value: Director of Data & Research, BYU–Idaho Student Success
+  - label: Experience
+    value: Business Development & Data Analysis Intern, WATTS Water Technologies (May–Aug 2026)
+  - label: Before that
+    value: Director of Data & Research, BYU–Idaho Student Success (Sep 2025–May 2026)
   - label: Writing
     value: Essays, and a sci-fi series in progress
 ---

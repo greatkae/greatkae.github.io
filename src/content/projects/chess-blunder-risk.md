@@ -1,33 +1,59 @@
 ---
 title: "Chess Blunder-Risk Predictor"
-summary: "A machine learning app that estimates how likely a position is to produce a blunder, from a photo of the board."
-date: 2026-12-01
-draft: true
-stack: ["Python", "Machine Learning", "Streamlit", "Lichess data"]
+summary: "Can you see a blunder coming? I trained a model to spot the danger before you make the move."
+date: 2026-12-31
+stack: ["Python", "LightGBM", "Stockfish", "SHAP", "Streamlit", "Lichess data"]
 links:
   - label: "Live app"
     url: "https://kwakuschessapp.streamlit.app"
   - label: "Code"
     url: "https://github.com/greatkae/chess_blunder_risk"
+  - label: "Full blog series"
+    url: "https://greatkae.github.io/chess_blunder_risk"
 ---
-<!-- Delete the draft: true line above when this write-up is ready to go live. -->
 
-## The problem
+I play a lot of chess, and like everyone who plays, I blunder.
 
-[What question were you trying to answer, and who needed the answer?]
+You make your move, you let go of the piece, and then you see it. For my senior project, I wanted to catch it before it happens.
+
+![Me and my senior project poster.](/images/projects/chess/poster.jpg)
 
 ## The data
 
-[Where the data came from, how big it was, and what you had to clean or fix.]
+Lichess publishes every rated game played on its site. I took one month of it, 11.7 million games, and drew a random sample from the ones a chess engine had already evaluated.
+
+Then I had to decide what a blunder even is. I went with any move that drops your chance of winning by more than 20 percentage points. That's about 1 in every 22 moves.
 
 ## What I did
 
-[Your approach, step by step. Explain the method so someone outside data science could follow it.]
+I gave the model three things to go on: your rating, the clock, and how hard the position is. For that last one, a chess engine called Stockfish worked through 187,191 moves from real games. The model learned from most of those games and was tested on the rest.
+
+Then I turned it into an app. You upload a screenshot of a board, it reads the pieces, and it tells you your risk and why.
+
+![The app reading a board and estimating the risk of a blunder.](/images/projects/chess/app_try_it.png)
 
 ## What I found
 
-[The results, and what they mean.]
+It's less about how good you are and more about the spot you're in.
+
+Your rating alone makes the model 1.3 times better than a random guess. Add the clock and the position, and it's **5.1 times better**.
+
+![The big jump comes from the position.](/images/projects/chess/model_comparison.png)
+
+I also tried it on games from a year later, and it still works: 4.6 times better than a random guess.
+
+## Where it gets it wrong
+
+![White to move. The rook on d1 is free.](/images/projects/chess/rook_endgame.png)
+
+White can just take the rook. You see it, I see it, and my model still gives a 1500-rated player with a minute and a half left a 21% chance of blundering. It knows what a mistake would cost you. It doesn't know that the right move is staring you in the face.
+
+That's the first thing I'd fix.
 
 ## What I learned
 
-[What you'd do differently, and what this project taught you.]
+Everything here rested on one choice I made before I trained anything: what to call a blunder. And a good score can hide things. My model passed every test I gave it, and it took one simple rook endgame to show me what it was missing.
+
+![Explaining the project at the poster session.](/images/projects/chess/presenting.jpg)
+
+Go on and [try it yourself](https://kwakuschessapp.streamlit.app).
