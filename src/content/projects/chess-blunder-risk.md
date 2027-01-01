@@ -54,7 +54,7 @@ I also tried it on games from a year later, and it still works: 4.6 times better
 
 ## Where it gets it wrong
 
-![White to move. The rook on d1 is free.](/images/projects/chess/rook_endgame.png)
+![White to move. The rook on d1 is free.](/images/projects/chess/rook_endgame.svg)
 
 White can just take the rook. You see it, I see it, and my model still gives a 1500-rated player with a minute and a half left a <span class="risk">21% chance of blundering</span>. It knows what a mistake would cost you. It doesn't know that the right move is staring you in the face.
 
