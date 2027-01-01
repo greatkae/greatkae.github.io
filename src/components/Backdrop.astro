@@ -48,7 +48,7 @@ const waves = Array.from({ length: 9 }, (_, i) => i);
 <style>
   .backdrop { position: absolute; inset: 0 0 auto; height: max(100%, 100vh); z-index: -1; overflow: hidden; pointer-events: none;
     background:
-      radial-gradient(60rem 34rem at 88% -4rem, color-mix(in srgb, var(--accent) var(--glow), transparent), transparent 70%),
+      radial-gradient(60rem 34rem at 88% -4rem, color-mix(in srgb, var(--deep, var(--accent)) var(--glow), transparent), transparent 70%),
       radial-gradient(46rem 34rem at -6% 46rem, color-mix(in srgb, var(--accent-2) calc(var(--glow) * .8), transparent), transparent 70%); }
   .art { position: absolute; top: 5.5rem; right: max(1.5rem, calc(50% - 31.5rem)); width: 19rem; height: auto; opacity: var(--art); overflow: visible; }
   .art.wide { width: 21rem; top: 5.5rem; }

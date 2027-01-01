@@ -8,6 +8,7 @@ recommend: true
 quote: "I would have lived in peace. But my enemies brought me war."
 quoteBy: "Darrow"
 cover: "/images/reviews/red-rising.jpg"
+color: wine
 date: 2026-12-29
 
 ---
