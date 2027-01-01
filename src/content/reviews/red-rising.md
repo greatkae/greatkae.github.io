@@ -3,6 +3,7 @@ title: "Red Rising"
 medium: book
 creator: "Pierce Brown"
 year: 2014
+rating: 4
 recommend: true
 quote: "I would have lived in peace. But my enemies brought me war."
 quoteBy: "Darrow"

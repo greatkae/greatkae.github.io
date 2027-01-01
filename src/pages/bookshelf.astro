@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import { nowReading, finishedBooks } from '../data/site';
 import { getReviews } from '../lib/entries';
@@ -33,10 +34,11 @@ const reviewFor = (title: string) => reviews.find((r) => r.data.title.toLowerCas
     <ul class="done">
       {finishedBooks.map((b) => {
         const r = reviewFor(b.title);
+        const rating = r?.data.rating ?? b.rating;
         const inner = (
           <>
             <span class="check" aria-hidden="true">✓</span>
-            <span class="info"><span class="t">{b.title}</span><span class="c">{b.creator}</span></span>
+            <span class="info"><span class="t">{b.title}</span><span class="c">{b.creator}</span>{rating !== undefined && <span class="rate"><Stars rating={rating} /> {rating}</span>}</span>
             <span class="when">{b.finished}</span>
             {r && <span class="rev">Read my review →</span>}
           </>
@@ -61,6 +63,7 @@ const reviewFor = (title: string) => reviews.find((r) => r.data.title.toLowerCas
   .item .t { font-size: 1.25rem; }
   .info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; }
   .info .c { margin: 0; }
+  .rate { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
   .check { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; font-weight: 700; transition: transform .45s var(--spring), background-color .25s, color .25s; }
   .when { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
   .rev { grid-column: 2 / -1; font-size: 0.85rem; font-weight: 600; color: var(--accent); }

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Stars from './Stars.astro';
 import { mediumLabel } from '../lib/entries';
 interface Props { review: CollectionEntry<'reviews'>; }
 const { review } = Astro.props;
@@ -12,6 +13,7 @@ const d = review.data;
   </span>
   <span class="t">{d.title}</span>
   {d.creator && <span class="c">{d.creator}{d.year && ` · ${d.year}`}</span>}
+  {d.rating !== undefined && <span class="rate"><Stars rating={d.rating} /> <span class="num">{d.rating}</span></span>}
   <span class="bottom">
     {d.recommend ? <span class="verdict yes"><span class="heart">♥</span> Recommended</span> : <span class="verdict">Not recommended</span>}
     <span class="go" aria-hidden="true">Read →</span>
@@ -30,6 +32,10 @@ const d = review.data;
   .t { font-family: var(--serif); font-size: 1.45rem; line-height: 1.15; margin-top: 0.35rem; }
   .c { color: var(--muted); font-size: 0.92rem; }
   .bottom { margin-top: auto; padding-top: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
+  .rate { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.25rem; }
+  .num { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
+  /* stars pop one after another */
+  .card:hover :global(.s.on), .card:hover :global(.s.half) { transform: scale(1.25) translateY(-2px); transition-delay: calc(var(--i) * 45ms); }
   .verdict { font-size: 0.85rem; color: var(--muted); }
   .verdict.yes { color: var(--accent); font-weight: 600; }
   .heart { display: inline-block; transition: transform .45s var(--spring); }

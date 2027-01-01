@@ -157,9 +157,9 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 
 /* ── stars ── */
 .stars { display: inline-flex; gap: 2px; font-size: 0.95rem; line-height: 1; }
-.stars .s { color: var(--rule); transition: transform .35s var(--spring), color .2s; }
+.stars .s { color: color-mix(in srgb, var(--muted) 55%, transparent); transition: transform .35s var(--spring), color .2s; }
 .stars .s.on { color: var(--accent); }
-.stars .s.half { background: linear-gradient(90deg, var(--accent) 50%, var(--rule) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stars .s.half { background: linear-gradient(90deg, var(--accent) 50%, color-mix(in srgb, var(--muted) 55%, transparent) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* entrance */
 @media (prefers-reduced-motion: no-preference) {
