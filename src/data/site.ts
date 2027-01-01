@@ -37,7 +37,7 @@ export const finishedBooks: { title: string; creator: string; finished: string; 
   { title: 'The Dictionary of Obscure Sorrows', creator: 'John Koenig', finished: 'Dec 2026' },
   { title: 'Golden Son', creator: 'Pierce Brown', finished: 'Dec 2026', rating: 4.5 },
   { title: 'Red Rising', creator: 'Pierce Brown', finished: '2026' },
-  { title: 'Long Way Down', creator: 'Jason Reynolds', finished: '' },
+  { title: 'Long Way Down', creator: 'Jason Reynolds', finished: '', rating: 5 },
   { title: 'The Silent Patient', creator: 'Alex Michaelides', finished: '' },
 ];
 

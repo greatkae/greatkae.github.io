@@ -38,7 +38,7 @@ const reviews = defineCollection({
     quoteBy: z.string().optional(), // who said it, e.g. "Darrow, Red Rising"
     cover: z.string().optional(),   // image in public/images/reviews/, e.g. "/images/reviews/red-rising.jpg"
     drawing: z.boolean().default(false), // true for line art on black, so it also works in light mode
-    color: z.enum(['wine', 'red', 'yellow', 'blue', 'parchment', 'green', 'purple', 'orange', 'teal']).optional(), // the page's own color (set in global.css)
+    color: z.enum(['wine', 'red', 'yellow', 'blue', 'parchment', 'green', 'purple', 'orange', 'teal', 'steel']).optional(), // the page's own color (set in global.css)
     date: z.coerce.date(),
     draft: z.boolean().default(false),
   }),

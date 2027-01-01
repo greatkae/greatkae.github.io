@@ -71,6 +71,7 @@
 [data-color='purple'] { --s: #65388f; --deep: #6d35a8; }
 [data-color='orange'] { --s: #a8420a; --deep: #d9601a; }
 [data-color='teal'] { --s: #0a6674; --deep: #0d7f90; }
+[data-color='steel'] { --s: #3c586a; --deep: #5b7d92; }
 [data-theme='dark'][data-color='wine'] { --s: #e0667f; --deep: #8c1535; }
 [data-theme='dark'][data-color='red'] { --s: #ff6b62; --deep: #a81217; }
 [data-theme='dark'][data-color='yellow'] { --s: #f5c83c; --deep: #a87c00; }
@@ -80,6 +81,7 @@
 [data-theme='dark'][data-color='purple'] { --s: #c39bf0; --deep: #6330a0; }
 [data-theme='dark'][data-color='orange'] { --s: #ff9a5c; --deep: #b04a10; }
 [data-theme='dark'][data-color='teal'] { --s: #58cadb; --deep: #0c7484; }
+[data-theme='dark'][data-color='steel'] { --s: #a9c6d8; --deep: #456578; }
 [data-color] .site-header .c-reviews { --accent: var(--s); }
 [data-color] { --s2: var(--deep); --glow: 24%; --rule: color-mix(in srgb, var(--deep) 30%, #ddd5c7); }
 [data-theme='dark'][data-color] { --glow: 42%; --rule: color-mix(in srgb, var(--deep) 45%, #2f2c27); }
