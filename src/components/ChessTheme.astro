@@ -67,6 +67,7 @@ const { cta } = Astro.props;
     --gold: #f7c948; --risk: #ff7b61; --square: #f7c948;
     --accent: #f7c948; --accent-soft: #f7c9482b; --board-opacity: .12; --piece-opacity: .13;
   }
+  :root:has(.board-bg) .backdrop { display: none; }
   .chess-page .subtitle { color: var(--accent); }
   .chess-page .prose > h2 { display: flex; align-items: center; gap: .65rem; color: var(--accent); }
   .chess-page .prose > h2::before {

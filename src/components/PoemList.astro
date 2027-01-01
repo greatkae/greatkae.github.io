@@ -22,7 +22,7 @@ const firstLine = (p: CollectionEntry<'poems'>) =>
   .poems { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
   .poem {
     position: relative; display: flex; flex-direction: column; gap: 0.45rem; height: 100%;
-    padding: 1.15rem 1.25rem; border-radius: 14px; background: var(--card); border: 1px solid var(--rule);
+    padding: 1.15rem 1.25rem; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rule));
     transition: transform .45s var(--spring), border-color .25s, box-shadow .3s;
   }
   .poem:hover { transform: translateY(-4px) rotate(0.5deg); border-color: var(--accent); box-shadow: var(--shadow); }

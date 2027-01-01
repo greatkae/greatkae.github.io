@@ -21,7 +21,7 @@ const d = review.data;
   .card {
     display: flex; flex-direction: column; gap: 0.5rem; height: 100%;
     padding: 1.25rem 1.3rem 1.15rem; border-radius: 14px;
-    background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow);
+    background: color-mix(in srgb, var(--accent) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rule)); box-shadow: var(--shadow);
     transition: transform .45s var(--spring), box-shadow .35s var(--ease), border-color .25s;
   }
   .card:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: var(--shadow-lift); border-color: var(--accent); }

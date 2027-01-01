@@ -18,7 +18,7 @@ const reviewFor = (title: string) => reviews.find((r) => r.data.title.toLowerCas
     <h2 class="sub">What I'm reading now</h2>
     <ul class="reading">
       {nowReading.map((b, i) => (
-        <li class="book" style={`--p:${b.progress}%; --i:${i}`}>
+        <li class={`book c-${['bookshelf', 'writing', 'projects', 'reviews', 'home'][i % 5]}`} style={`--p:${b.progress}%; --i:${i}`}>
           <div class="row">
             <span class="t">{b.title}</span>
             <span class="pct">{b.progress}%</span>
@@ -67,11 +67,11 @@ const reviewFor = (title: string) => reviews.find((r) => r.data.title.toLowerCas
   .linked { transition: background-color .25s; }
   .linked:hover { background: var(--accent-soft); }
   .item:hover .check { transform: scale(1.15) rotate(-10deg); background: var(--accent); color: var(--paper); }
-  .sub { font-size: 1.5rem; margin: 0 0 1.25rem; }
+  .sub { color: var(--accent); font-size: 1.5rem; margin: 0 0 1.25rem; }
   .sub:not(:first-of-type) { margin-top: 4rem; }
   .reading { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
   .book {
-    padding: 1.15rem 1.25rem; border-radius: 14px; background: var(--card); border: 1px solid var(--rule);
+    padding: 1.15rem 1.25rem; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rule));
     transition: transform .45s var(--spring), border-color .25s, box-shadow .3s;
   }
   .book:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
@@ -79,7 +79,7 @@ const reviewFor = (title: string) => reviews.find((r) => r.data.title.toLowerCas
   .t { font-family: var(--serif); font-size: 1.35rem; }
   .pct { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
   .c { display: block; color: var(--muted); font-size: 0.92rem; margin: 0.1rem 0 0.9rem; }
-  .track { display: block; height: 6px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+  .track { display: block; height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; }
   .fill { display: block; height: 100%; width: var(--p); border-radius: inherit; background: var(--accent); position: relative; overflow: hidden; }
   /* a light sheen runs across the bar on hover */
   .fill::after {

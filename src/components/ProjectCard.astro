@@ -27,7 +27,7 @@ const d = project.data;
     position: relative; overflow: hidden; isolation: isolate;
     display: flex; flex-direction: column; gap: 0.7rem; height: 100%;
     padding: 1.6rem 1.6rem 1.4rem; border-radius: 16px;
-    background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow);
+    background: color-mix(in srgb, var(--accent) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--rule)); box-shadow: var(--shadow);
     transition: transform .45s var(--spring), box-shadow .35s var(--ease), border-color .25s;
   }
   .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); border-color: var(--accent); }

@@ -21,7 +21,7 @@ const nav = [
     <nav aria-label="Main">
       <ul>
         {nav.map((n) => (
-          <li><a href={n.href} class="nav-link" aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          <li><a href={n.href} class={`nav-link c-${n.href.replaceAll('/', '')}`} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -49,6 +49,11 @@ const nav = [
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--rule);
   }
+  /* a strip of all five section colors, like signal flags */
+  .site-header::before {
+    content: ''; display: block; height: 5px;
+    background: linear-gradient(90deg, var(--s-home) 20%, var(--s-projects) 0 40%, var(--s-bookshelf) 0 60%, var(--s-writing) 0 80%, var(--s-reviews) 0);
+  }
   .inner { display: flex; align-items: center; gap: 2rem; height: 4.25rem; }
 
   /* logo: tilts and the dot pops on hover; colors follow light/dark mode */
@@ -67,13 +72,8 @@ const nav = [
     font-size: 0.95rem; font-weight: 500; color: var(--ink-2);
     transition: color .2s, background-color .25s;
   }
-  .nav-link:hover { color: var(--ink); background: var(--accent-soft); }
-  .nav-link::after {
-    content: ''; position: absolute; left: 50%; bottom: 0.15rem; width: 4px; height: 4px; border-radius: 50%;
-    background: var(--accent); transform: translateX(-50%) scale(0); transition: transform .35s var(--spring);
-  }
-  .nav-link[aria-current='page'] { color: var(--ink); }
-  .nav-link[aria-current='page']::after { transform: translateX(-50%) scale(1); }
+  .nav-link:hover { color: var(--accent); background: var(--accent-soft); }
+  .nav-link[aria-current='page'] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 
   .theme {
     position: relative; width: 2.4rem; height: 2.4rem; flex: none;
@@ -91,6 +91,7 @@ const nav = [
     .inner { height: auto; flex-wrap: wrap; gap: 0.5rem 1rem; padding-top: 0.8rem; padding-bottom: 0.6rem; }
     .theme { margin-left: auto; }
     nav { order: 3; width: 100%; margin: 0 -0.8rem; overflow-x: auto; }
-    .nav-link { font-size: 0.92rem; }
+    .nav-link { font-size: 0.9rem; padding-inline: 0.68rem; }
+    ul { gap: 0.15rem; }
   }
 </style>
