@@ -9,7 +9,7 @@ recommend: false   # true = Recommended, and it shows on the Bookshelf
 # quoteBy: "Character, Title"
 # cover: "/images/reviews/your-image.jpg"   # put the picture in public/images/reviews/
 # drawing: true   # only for line art on a black background
-# color: wine     # wine | yellow | blue | parchment | green | purple | orange | teal
+# color: wine     # wine | red | yellow | blue | parchment | green | purple | orange | teal
 date: 2027-01-01
 draft: true
 ---

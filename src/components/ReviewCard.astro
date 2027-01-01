@@ -15,7 +15,7 @@ const d = review.data;
   {d.creator && <span class="c">{d.creator}{d.year && ` · ${d.year}`}</span>}
   {d.rating !== undefined && <span class="rate"><Stars rating={d.rating} /> <span class="num">{d.rating}</span></span>}
   <span class="bottom">
-    {d.recommend ? <span class="verdict yes"><span class="heart">♥</span> Recommended</span> : <span class="verdict">Not recommended</span>}
+    {d.recommend ? <span class="verdict yes"><span class="heart">♥</span> Recommended</span> : <span class="verdict">{d.recommend === false && 'Not recommended'}</span>}
     <span class="go" aria-hidden="true">Read →</span>
   </span>
 </a>

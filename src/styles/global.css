@@ -63,6 +63,7 @@
 /* a review can have its own color: put "color: wine" at the top of its file.
    first line = light mode, second = dark mode. --deep is the rich version used for glows and boxes. */
 [data-color='wine'] { --s: #7a1230; --deep: #7a1230; }
+[data-color='red'] { --s: #b0141a; --deep: #c4161c; }
 [data-color='yellow'] { --s: #7d5a00; --deep: #d9a400; }
 [data-color='blue'] { --s: #1b4f9c; --deep: #1f5fc4; }
 [data-color='parchment'] { --s: #6b5a24; --deep: #b9ab7a; }
@@ -71,6 +72,7 @@
 [data-color='orange'] { --s: #a8420a; --deep: #d9601a; }
 [data-color='teal'] { --s: #0a6674; --deep: #0d7f90; }
 [data-theme='dark'][data-color='wine'] { --s: #e0667f; --deep: #8c1535; }
+[data-theme='dark'][data-color='red'] { --s: #ff6b62; --deep: #a81217; }
 [data-theme='dark'][data-color='yellow'] { --s: #f5c83c; --deep: #a87c00; }
 [data-theme='dark'][data-color='blue'] { --s: #7db2ff; --deep: #1d55b0; }
 [data-theme='dark'][data-color='parchment'] { --s: #d3c48f; --deep: #8a7c4c; }

@@ -31,7 +31,7 @@ if (d.cover?.startsWith('/')) {
       {d.creator && <div><dt>By</dt><dd>{d.creator}</dd></div>}
       {d.year && <div><dt>Year</dt><dd>{d.year}</dd></div>}
       {d.rating !== undefined && <div><dt>Rating</dt><dd><Stars rating={d.rating} /> <span class="num">{d.rating}/5</span></dd></div>}
-      <div><dt>Verdict</dt><dd class={d.recommend ? 'rec' : 'norec'}>{d.recommend ? '♥ Recommended' : 'Not recommended'}</dd></div>
+      {d.recommend !== undefined && <div><dt>Verdict</dt><dd class={d.recommend ? 'rec' : 'norec'}>{d.recommend ? '♥ Recommended' : 'Not recommended'}</dd></div>}
     </dl>
     {d.quote && (
       <blockquote class="epigraph rise rise-3">
@@ -45,8 +45,8 @@ if (d.cover?.startsWith('/')) {
 <style>
   /* the picture fills the top right corner and melts into the page */
   .cover {
-    position: absolute; z-index: -1; top: 0; right: 0;
-    width: min(60vw, 66rem); height: 58rem; object-fit: cover; object-position: 50% 0;
+    position: absolute; z-index: -1; top: 4.5rem; right: 0;
+    width: min(60vw, 66rem); height: 54rem; object-fit: cover; object-position: 50% 0;
     opacity: 0.8;
     --fade-x: linear-gradient(to left, #000 25%, #0009 55%, #0002 80%, transparent);
     --fade-y: linear-gradient(to bottom, #000 45%, #0009 72%, transparent);
@@ -59,7 +59,7 @@ if (d.cover?.startsWith('/')) {
   @keyframes coverIn { from { opacity: 0; } }
   /* short reviews still leave room for the whole picture above the footer */
   @media (min-width: 1001px) {
-    .has-cover { min-height: 50rem; }
+    .has-cover { min-height: 53rem; }
     .cover.wide + .has-cover { min-height: calc(min(68vw, 76rem) * var(--shape)); }
   }
   /* line art: only the lines show, on dark or light paper */
@@ -67,9 +67,9 @@ if (d.cover?.startsWith('/')) {
   :global(:root[data-theme='dark']) .cover.drawing { mix-blend-mode: screen; filter: contrast(1.15) brightness(0.92); }
   /* phones and tablets: the picture sits on top and the title starts where it fades out */
   @media (max-width: 1000px) {
-    .cover, .cover.wide { top: 0; width: 100%; height: 27rem; object-fit: cover; --fade-x: linear-gradient(#000, #000); --fade-y: linear-gradient(to bottom, #000 45%, transparent); }
+    .cover, .cover.wide { top: 6.5rem; width: 100%; height: 25rem; object-fit: cover; --fade-x: linear-gradient(#000, #000); --fade-y: linear-gradient(to bottom, #000 45%, transparent); }
     .cover.wide { height: 22rem; top: 5rem; }
-    .has-cover { padding-top: 13rem; }
+    .has-cover { padding-top: 19rem; }
     .cover.wide + .has-cover { padding-top: 16.5rem; }
   }
 
