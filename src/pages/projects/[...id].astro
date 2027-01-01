@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import EntryHead from '../../components/EntryHead.astro';
+import ChessTheme from '../../components/ChessTheme.astro';
 import { getProjects } from '../../lib/entries';
 
 export async function getStaticPaths() {
@@ -13,7 +14,8 @@ const { Content } = await render(project);
 const d = project.data;
 ---
 <Base title={d.title} description={d.summary}>
-  <article class="wrap">
+  {d.theme === 'chess' && <ChessTheme cta={d.cta} />}
+  <article class:list={['wrap', d.theme && `${d.theme}-page`]}>
     <EntryHead kind="Project" date={d.date} title={d.title} subtitle={d.summary} draft={d.draft} back={{ href: '/projects/', label: 'All projects' }} />
     {(d.links.length > 0 || d.stack.length > 0) && (
       <div class="panel rise rise-2">

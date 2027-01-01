@@ -49,6 +49,8 @@ const projects = defineCollection({
     date: z.coerce.date(),
     stack: z.array(z.string()).default([]),
     links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    theme: z.enum(['chess']).optional(), // special look for one page (see components/ChessTheme.astro)
+    cta: z.object({ label: z.string(), url: z.string().url() }).optional(), // the floating button on a themed page
     draft: z.boolean().default(false),
   }),
 });

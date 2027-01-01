@@ -10,6 +10,10 @@ links:
     url: "https://github.com/greatkae/chess_blunder_risk"
   - label: "Full blog series"
     url: "https://greatkae.github.io/chess_blunder_risk"
+theme: "chess"
+cta:
+  label: "Try it yourself"
+  url: "https://kwakuschessapp.streamlit.app"
 ---
 
 I play a lot of chess, and like everyone who plays, I blunder.
@@ -38,7 +42,13 @@ It's less about how good you are and more about the spot you're in.
 
 Your rating alone makes the model 1.3 times better than a random guess. Add the clock and the position, and it's **5.1 times better**.
 
-![The big jump comes from the position.](/images/projects/chess/model_comparison.png)
+<dl class="lift">
+<dt>Your rating</dt><dd style="--x:1.3">1.3×</dd>
+<dt>Rating + clock</dt><dd style="--x:1.6">1.6×</dd>
+<dt>Rating + position</dt><dd class="big" style="--x:4.7">4.7×</dd>
+<dt>All three together</dt><dd class="big" style="--x:5.1">5.1×</dd>
+<p>How well it finds blunders compared with a random guess.</p>
+</dl>
 
 I also tried it on games from a year later, and it still works: 4.6 times better than a random guess.
 
@@ -46,7 +56,7 @@ I also tried it on games from a year later, and it still works: 4.6 times better
 
 ![White to move. The rook on d1 is free.](/images/projects/chess/rook_endgame.png)
 
-White can just take the rook. You see it, I see it, and my model still gives a 1500-rated player with a minute and a half left a 21% chance of blundering. It knows what a mistake would cost you. It doesn't know that the right move is staring you in the face.
+White can just take the rook. You see it, I see it, and my model still gives a 1500-rated player with a minute and a half left a <span class="risk">21% chance of blundering</span>. It knows what a mistake would cost you. It doesn't know that the right move is staring you in the face.
 
 That's the first thing I'd fix.
 

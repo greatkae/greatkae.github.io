@@ -1,0 +1,143 @@
+---
+// Chess look for a project page: faded board background, gold colors,
+// and a "try it" button that follows you down the page.
+// Turn it on in a project's frontmatter with:  theme: "chess"  and  cta: { label, url }
+interface Props { cta?: { label: string; url: string }; }
+const { cta } = Astro.props;
+---
+<div class="board-bg" aria-hidden="true">
+  <div class="board"></div>
+  <svg class="piece king" viewBox="0 0 100 200"><path d="M46 4h8v9h9v8h-9v11h-8V21h-9v-8h9zM50 33c17 0 28 9 25 22-2 9-9 17-12 27h7v8h-9c1 30 6 54 13 74h6v12h8v18H12v-18h8v-12h6c7-20 12-44 13-74h-9v-8h7c-3-10-10-18-12-27-3-13 8-22 25-22z"/></svg>
+  <svg class="piece queen" viewBox="0 0 100 200"><path d="M50 12a7 7 0 0 1 4 13l8 17 9-16 4 20 11-12-17 48h6v8h-12c1 30 5 54 12 74h6v12h7v18H12v-18h7v-12h6c7-20 11-44 12-74H25v-8h6L14 34l11 12 4-20 9 16 8-17a7 7 0 0 1 4-13z"/></svg>
+</div>
+
+{cta && (
+  <aside class="rail" data-rail>
+    <span class="file" aria-hidden="true">
+      {Array.from({ length: 8 }).map(() => <i />)}
+      <span class="runner" data-runner>
+        <svg class="pawn" viewBox="0 0 100 100"><path d="M50 8a20 20 0 0 1 13 35h8v9H60c1 14 5 24 13 31h7v11H20V83h7c8-7 12-17 13-31H29v-9h8A20 20 0 0 1 50 8z"/></svg>
+        <svg class="crown" viewBox="0 0 100 100"><path d="M50 6a7 7 0 0 1 4 13l9 24 15-20 2 26 12-9-14 42h4v12H18V82h4L8 40l12 9 2-26 15 20 9-24a7 7 0 0 1 4-13z"/></svg>
+      </span>
+    </span>
+    <a class="try" href={cta.url}>{cta.label} <span class="arrow">↗</span></a>
+  </aside>
+)}
+
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  const runner = document.querySelector<HTMLElement>('[data-runner]');
+  const bg = document.querySelector<HTMLElement>('.board-bg');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let spot = scrollY; // where the button is; it chases the scroll position
+  let speed = 0;
+  let running = false;
+
+  function progress() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  }
+  function frame() {
+    speed = (speed + (scrollY - spot) * 0.035) * 0.8; // springs back to the middle
+    spot += speed;
+    const room = innerHeight * 0.24;
+    const drift = Math.max(-room, Math.min(room, spot - scrollY));
+    rail?.style.setProperty('--drift', `${calm ? 0 : drift.toFixed(1)}px`);
+    const p = progress();
+    runner?.style.setProperty('--p', p.toFixed(4));
+    rail?.classList.toggle('promoted', p > 0.97);
+    if (!calm) bg?.style.setProperty('--scroll', p.toFixed(4));
+    if (Math.abs(scrollY - spot) > 0.3 || Math.abs(speed) > 0.3) requestAnimationFrame(frame);
+    else running = false;
+  }
+  function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', wake);
+  wake();
+</script>
+
+<style is:global>
+  /* poster colors, only on pages that use this theme */
+  :root:has(.board-bg) {
+    --gold: #f2bd2c; --risk: #c0341d; --square: #c98f12;
+    --accent: #8f5f00; --accent-soft: #f2bd2c40; --board-opacity: .14; --piece-opacity: .10;
+  }
+  :root[data-theme='dark']:has(.board-bg) {
+    --paper: #11100d; --card: #1d1a13; --rule: #3a3322;
+    --gold: #f7c948; --risk: #ff7b61; --square: #f7c948;
+    --accent: #f7c948; --accent-soft: #f7c9482b; --board-opacity: .12; --piece-opacity: .13;
+  }
+  .chess-page .subtitle { color: var(--accent); }
+  .chess-page .prose > h2 { display: flex; align-items: center; gap: .65rem; color: var(--accent); }
+  .chess-page .prose > h2::before {
+    content: ''; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 3px; border: 1px solid var(--gold);
+    background: conic-gradient(var(--gold) 25%, transparent 0 50%, var(--gold) 0 75%, transparent 0);
+  }
+  .chess-page .prose strong { color: var(--accent); font-weight: 650; }
+  .chess-page .prose .risk { color: var(--risk); font-weight: 600; }
+  .chess-page .prose img { display: block; border: 1px solid var(--rule); box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-lift); }
+  .chess-page .panel .btn.primary { background: var(--gold) !important; border-color: var(--gold); color: #1a1509 !important; }
+  .chess-page .panel .btn.primary:hover { background: #ffd966; border-color: #ffd966; }
+  .chess-page .chip { background: var(--accent-soft); border-color: transparent; color: var(--ink); }
+
+  /* results bars */
+  .chess-page .lift { display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1rem; align-items: center; padding: 1.3rem 1.4rem; border-radius: 12px; background: var(--card); border: 1px solid var(--rule); font-family: var(--sans); font-size: .95rem; line-height: 1.3; }
+  .chess-page .lift dt { color: var(--ink-2); }
+  .chess-page .lift dd { margin: 0; display: flex; align-items: center; gap: .6rem; font-weight: 650; }
+  .chess-page .lift dd::before { content: ''; height: 1.1rem; width: calc(var(--x) / 5.1 * (100% - 3.4rem)); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--gold) 38%, var(--muted)); }
+  .chess-page .lift dd.big::before { background: var(--gold); }
+  .chess-page .lift p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .85rem; }
+
+  /* leave the right side free for the button */
+  @media (min-width: 68rem) {
+    .chess-page .entry-head, .chess-page .panel { max-width: 40rem; }
+  }
+  @media (max-width: 67.99rem) { body:has(.rail) footer { padding-bottom: 6rem; } }
+</style>
+
+<style>
+  .board-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --scroll: 0; }
+  .board {
+    position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
+    opacity: var(--board-opacity);
+    background: conic-gradient(var(--square) 25%, transparent 0 50%, var(--square) 0 75%, transparent 0) 0 0 / 22vmax 22vmax;
+    transform: perspective(110vmax) rotateX(52deg) rotateZ(calc(-24deg + var(--scroll) * 26deg)) translateY(calc(var(--scroll) * -14vmax));
+    -webkit-mask: radial-gradient(closest-side, #000 15%, transparent 88%); mask: radial-gradient(closest-side, #000 15%, transparent 88%);
+  }
+  .piece { position: absolute; fill: var(--square); opacity: var(--piece-opacity); }
+  .king { height: 74vh; right: 3vw; bottom: -5vh; transform: translateY(calc(var(--scroll) * -5vh)); }
+  .queen { height: 54vh; right: 27vw; bottom: -4vh; transform: translateY(calc(var(--scroll) * -11vh)); }
+
+  .rail {
+    --drift: 0px;
+    position: fixed; z-index: 5; top: 50%; left: calc(50% + 19rem);
+    display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+    transform: translate(-50%, calc(-50% + var(--drift)));
+  }
+  .file { position: relative; display: block; width: 2.5rem; height: 20rem; border-radius: 6px; overflow: hidden; border: 2px solid var(--gold); background: var(--card); }
+  .file i { display: block; height: 12.5%; }
+  .file i:nth-child(odd) { background: color-mix(in srgb, var(--gold) 45%, transparent); }
+  .runner { --p: 0; position: absolute; left: 0; top: calc(var(--p) * 87.5%); width: 100%; height: 12.5%; }
+  .runner svg { position: absolute; inset: 8%; width: 84%; height: 84%; fill: var(--ink); transition: opacity .25s, transform .45s var(--spring); }
+  .crown { opacity: 0; transform: scale(.3) rotate(-30deg); }
+  .promoted .pawn { opacity: 0; transform: scale(.3); }
+  .promoted .crown { opacity: 1; transform: none; }
+  .try {
+    display: inline-flex; gap: .45rem; align-items: center; white-space: nowrap;
+    padding: .95rem 1.6rem; border-radius: 999px; background: var(--gold); color: #1a1509;
+    font-weight: 700; font-size: 1.08rem; box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--gold) 65%, transparent);
+    transition: transform .35s var(--spring), background-color .2s;
+  }
+  .try:hover { transform: scale(1.06); background: #ffd966; }
+  .try:focus-visible { outline-color: var(--ink); }
+  @media (min-width: 68rem) and (max-height: 32rem) { .file { display: none; } }
+
+  /* phones and tablets: button sits at the bottom of the screen */
+  @media (max-width: 67.99rem) {
+    .rail { top: auto; left: auto; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateY(calc(var(--drift) * .18)); }
+    .file { display: none; }
+    .try { padding: .8rem 1.4rem; font-size: 1rem; }
+    .king { height: 56vh; right: -8vw; } .queen { height: 40vh; right: 42vw; }
+  }
+  @media print { .board-bg, .rail { display: none; } }
+</style>
